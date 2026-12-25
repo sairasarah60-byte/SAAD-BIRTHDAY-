@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21101d">
+<title>A Little Universe — Made Just For You ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#281722;--wine:#5d2945;--rose:#d88da6;--blush:#f5d8df;--cream:#fff6ed;
+ --gold:#d8b477;--lav:#b7a4c9;--muted:#866b78;--line:rgba(111,54,80,.17);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:#21101d;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button{font:inherit}
+#sky{position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 18% 12%,#68415c 0,transparent 36%),radial-gradient(ellipse at 84% 72%,#44243e 0,transparent 40%),linear-gradient(145deg,#21101d,#3b1d34 55%,#1c101c)}
+#sky:before,#sky:after{content:"";position:absolute;border-radius:50%;filter:blur(55px);opacity:.32;animation:drift 18s ease-in-out infinite alternate}
+#sky:before{width:280px;height:280px;background:#d28ca8;top:8%;left:-100px}
+#sky:after{width:360px;height:360px;background:#8c719e;right:-160px;bottom:3%;animation-delay:-8s}
+@keyframes drift{to{transform:translate(70px,-35px) scale(1.15)}}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff5dc;box-shadow:0 0 9px 2px #fff1d2;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+.floaties{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.floaty{position:absolute;bottom:-35px;color:#f2b6ca;opacity:0;animation:floatUp linear forwards;text-shadow:0 0 12px #ffb8d0}
+@keyframes floatUp{10%{opacity:.8}90%{opacity:.7}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+#app{min-height:100vh;padding:28px 16px 42px;display:flex;align-items:center;justify-content:center}
+.shell{width:min(100%,850px);margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#f8dce6;margin:0 auto 18px;max-width:760px;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+.brand{font-family:"Cormorant Garamond",serif;font-size:17px;letter-spacing:.13em}
+.progress{height:2px;background:#ffffff20;border-radius:8px;overflow:hidden;width:90px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d88da6,#f4d5a0);transition:width .5s}
+.scene{display:none;animation:sceneIn .75s cubic-bezier(.2,.75,.25,1) both}
+.scene.active{display:block}
+@keyframes sceneIn{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.panel{position:relative;overflow:hidden;border:1px solid rgba(255,239,226,.55);border-radius:28px;background:linear-gradient(145deg,rgba(255,249,243,.97),rgba(250,226,231,.96));box-shadow:0 28px 90px #09050b80,0 0 0 7px #ffffff08;padding:clamp(25px,6vw,58px);text-align:center}
+.panel:before{content:"";position:absolute;inset:10px;border:1px solid rgba(156,91,116,.22);border-radius:21px;pointer-events:none}
+.panel:after{content:"✦";position:absolute;right:25px;top:19px;color:#c59a79;font-size:17px;opacity:.7}
+.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#9c657d;margin:0 0 14px;font-weight:700}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:500;color:#54283f;margin:0}
+h1{font-size:clamp(42px,9vw,78px);line-height:.96}
+h2{font-size:clamp(34px,7vw,57px);line-height:1.02;margin-bottom:18px}
+h3{font-size:28px}
+.script{font-family:"Parisienne",cursive;color:#a65d7c;font-size:clamp(27px,5vw,39px);line-height:1.2}
+.lead{max-width:570px;margin:18px auto 0;color:#705565;font-size:15px;line-height:1.9}
+.small{font-size:12px;color:#9a7b8b;line-height:1.8}
+.rule{width:56px;height:1px;background:linear-gradient(90deg,transparent,#bd8a9e,transparent);margin:23px auto}
+.actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:28px}
+.btn{border:0;border-radius:99px;padding:13px 23px;background:linear-gradient(120deg,#6b3452,#a85e7c);color:white;box-shadow:0 8px 22px #6c345233;cursor:pointer;transition:.25s;letter-spacing:.03em;font-weight:600;font-size:13px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px #6c345244}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#7a4962;border:1px solid #b77b94;box-shadow:none}
+.btn.gold{background:linear-gradient(120deg,#9c7046,#d1aa70);color:#fffdf5}
+.field{display:block;width:min(100%,260px);margin:22px auto 0;border:1px solid #d9b6c3;border-radius:14px;background:#fffaf7;padding:14px 16px;text-align:center;font-size:18px;letter-spacing:.35em;color:#67364e;outline:none}
+.field:focus{box-shadow:0 0 0 4px #eac4d333;border-color:#b76c8b}
+.msg{min-height:24px;margin:12px 0 0;color:#9d5272;font-size:13px}
+.ornament{font-size:20px;letter-spacing:.55em;color:#bd8b9e;margin:20px 0}
+.big-heart{font-size:72px;line-height:1;display:inline-block;filter:drop-shadow(0 8px 18px #c76e9380);animation:heartbeat 2s infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.12)}28%{transform:scale(1)}42%{transform:scale(1.08)}}
+.moon{width:110px;height:110px;border-radius:50%;margin:0 auto 24px;background:radial-gradient(circle at 35% 30%,#fff9e9,#e7c9bd 52%,#c58fa6 100%);box-shadow:0 0 35px #f6d9c780,0 0 100px #e7b3ca40;position:relative}
+.moon:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;background:#f9e8df;left:20px;top:-8px;opacity:.45}
+.bearstage{display:flex;align-items:end;justify-content:center;gap:clamp(4px,4vw,38px);margin:25px auto 6px;min-height:170px;position:relative}
+.bear{width:118px;height:132px;position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 8px #6d3d4d28)}
+.bear .head{position:absolute;width:88px;height:78px;left:15px;top:4px;border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,#fffaf0,#dfc9b9);box-shadow:inset -7px -7px 13px #b69a8b55,inset 5px 5px 12px #fff}
+.bear.white .head{background:linear-gradient(145deg,#fff,#e8e1e6);box-shadow:inset -7px -7px 13px #b9aab555,inset 5px 5px 12px #fff}
+.ear{position:absolute;top:-7px;width:31px;height:33px;border-radius:50%;background:#e8d2c2;border:5px solid #f6eadf}
+.ear.l{left:5px}.ear.r{right:5px}
+.white .ear{background:#eee7eb;border-color:#fff}
+.eye{position:absolute;top:32px;width:6px;height:8px;border-radius:50%;background:#49303a}
+.eye.l{left:26px}.eye.r{right:26px}
+.muzzle{position:absolute;left:31px;top:43px;width:27px;height:19px;border-radius:50%;background:#fff2e9}
+.nose{position:absolute;left:42px;top:47px;width:7px;height:5px;border-radius:50%;background:#8e5a67}
+.cheek{position:absolute;top:48px;width:13px;height:8px;border-radius:50%;background:#e99bb0;opacity:.7}
+.cheek.l{left:12px}.cheek.r{right:12px}
+.body{position:absolute;width:80px;height:67px;left:19px;bottom:0;border-radius:48% 48% 34% 34%;background:linear-gradient(145deg,#f8e9dc,#d7bcae);box-shadow:inset -7px -7px 12px #a78c8050,inset 5px 5px 10px #fff}
+.white .body{background:linear-gradient(145deg,#fff,#ddd3dc)}
+.bow{position:absolute;top:6px;left:48px;color:#bd6e8b;font-size:22px;z-index:2}
+.bear.right .bow{color:#9a82b5}
+.arm{position:absolute;z-index:2;top:76px;width:27px;height:18px;border-radius:50%;background:#e7cfc0;transition:transform .7s}
+.arm.l{left:6px;transform:rotate(-25deg)}.arm.r{right:6px;transform:rotate(25deg)}
+.white .arm{background:#e8e0e8}
+.couple.hug .bear.left{transform:translateX(25px) rotate(5deg)}
+.couple.hug .bear.right{transform:translateX(-25px) rotate(-5deg)}
+.couple.hug .bear.left .arm.r{transform:translate(16px,-10px) rotate(-40deg)}
+.couple.hug .bear.right .arm.l{transform:translate(-16px,-10px) rotate(40deg)}
+.couple.hug .bear.left .head{transform:rotate(8deg)}
+.couple.hug .bear.right .head{transform:rotate(-8deg)}
+.couple .head{transition:transform .7s}
+.heart-between{font-size:25px;align-self:center;position:absolute;z-index:3;top:49px;animation:heartbeat 1.5s infinite}
+.couple.hug .heart-between{opacity:0;transform:scale(2);transition:.4s}
+.note{max-width:620px;margin:20px auto 0;padding:25px 24px;border:1px solid #dfc1ca;border-radius:5px 20px 5px 20px;background:repeating-linear-gradient(transparent,transparent 31px,#d8b9c366 32px),#fffaf4;box-shadow:0 12px 28px #78465b17;text-align:left;color:#674b5b;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.55;white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:25px auto 0;max-width:650px}
+.tile{border:1px solid #e4c9d1;border-radius:18px;background:linear-gradient(145deg,#fffaf7,#f5e2e8);padding:20px 12px;min-height:125px;cursor:pointer;box-shadow:0 9px 20px #7e4c5b12;transition:.25s;color:#75465c}
+.tile:hover{transform:translateY(-5px) rotate(-1deg)}
+.tile .symbol{font-size:34px;display:block;margin-bottom:9px}
+.tile strong{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
+.tile p{font-size:11px;line-height:1.5;margin:6px 0 0;color:#9a7585}
+.reveal{min-height:48px;margin:20px auto 0;max-width:560px;color:#8c4d69;line-height:1.8;font-family:"Cormorant Garamond",serif;font-size:23px}
+.quizopts{display:grid;gap:10px;max-width:440px;margin:22px auto}
+.quizopts button{padding:13px;border:1px solid #dfc1cb;background:#fffaf7;border-radius:14px;color:#765067;cursor:pointer}
+.quizopts button:hover{background:#f7e4ea}
+.cake{position:relative;width:190px;height:130px;margin:48px auto 12px}
+.cakebase{position:absolute;bottom:0;left:5px;width:180px;height:82px;border-radius:12px 12px 24px 24px;background:linear-gradient(90deg,#c97998,#f2c6d2 45%,#d98da8);box-shadow:inset 0 -10px 0 #b76889,0 14px 20px #85445b30}
+.cakebase:before{content:"";position:absolute;top:-13px;left:0;width:180px;height:27px;border-radius:50%;background:#fff0f1;box-shadow:inset 0 -5px 0 #e5aabd}
+.icing{position:absolute;top:10px;left:20px;width:150px;height:18px;border-radius:0 0 50% 50%;background:#fff0f1}
+.candle{position:absolute;bottom:80px;width:9px;height:44px;background:repeating-linear-gradient(45deg,#fff 0 5px,#d78ba6 5px 9px);border-radius:4px;z-index:2}
+.candle:nth-child(1){left:51px}.candle:nth-child(2){left:91px;height:52px}.candle:nth-child(3){left:131px}
+.flame{position:absolute;top:-17px;left:0;width:9px;height:16px;border-radius:50% 50% 50% 0;background:#ffc76b;transform:rotate(-45deg);box-shadow:0 0 14px #ffb44e;animation:flicker .5s infinite alternate}
+@keyframes flicker{to{transform:rotate(-40deg) scale(.85);opacity:.75}}
+.candle.out .flame{display:none}
+.envelope{width:180px;height:115px;margin:28px auto 15px;position:relative;background:#e8b7c7;border-radius:8px;box-shadow:0 12px 25px #79465b25;cursor:pointer;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:#f5d5de;clip-path:polygon(0 0,50% 60%,100% 0)}
+.envelope:after{content:"♥";position:absolute;left:calc(50% - 14px);top:42px;color:#a34d70;font-size:28px;text-shadow:0 2px 5px #fff}
+.letter{display:none;max-width:600px;margin:20px auto;padding:24px;background:#fffaf3;border:1px solid #dfc4a7;box-shadow:0 10px 25px #68435518;font-family:"Parisienne",cursive;color:#76506a;font-size:26px;line-height:1.45;text-align:left;white-space:pre-line}
+.letter.open{display:block;animation:sceneIn .7s}
+.jar{font-size:75px;filter:drop-shadow(0 7px 10px #aa678633)}
+.reason{background:#fffaf7;border:1px dashed #d3a7b7;border-radius:13px;padding:13px;margin:8px auto;max-width:470px;color:#765067;font-family:"Cormorant Garamond",serif;font-size:22px;animation:sceneIn .4s}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:650px;margin:22px auto}
+.dua{padding:15px;border-radius:14px;background:#fffaf7;border:1px solid #e6cbd3;text-align:left;color:#785568;font-family:"Cormorant Garamond",serif;font-size:19px;line-height:1.45}
+.dua b{display:block;color:#ad7189;font-family:"DM Sans";font-size:10px;letter-spacing:.15em;margin-bottom:7px}
+.constellation{height:190px;max-width:440px;margin:15px auto;position:relative}
+.constellation span{position:absolute;color:#fff0bd;text-shadow:0 0 12px #fff2bf;font-size:17px;animation:twinkle 2s infinite}
+.timeline{max-width:500px;margin:22px auto;text-align:left;border-left:1px solid #c99aac;padding-left:22px}
+.timeline div{position:relative;margin:0 0 18px;color:#765568;line-height:1.6}
+.timeline div:before{content:"";position:absolute;left:-28px;top:7px;width:10px;height:10px;border-radius:50%;background:#b66f8b;box-shadow:0 0 0 5px #eacbd5}
+.coupon{display:inline-block;width:45%;min-width:125px;margin:7px;padding:15px 10px;border:1px dashed #bd839b;border-radius:12px;background:#fff9f6;color:#86516b;font-family:"Cormorant Garamond";font-size:22px;cursor:pointer;transition:.3s}
+.coupon.used{background:#e9d4db;transform:rotate(-3deg);text-decoration:line-through;opacity:.6}
+.certificate{max-width:580px;margin:25px auto 0;padding:28px 18px;border:4px double #c49b6c;outline:1px solid #c49b6c;outline-offset:5px;background:#fffaf2}
+.certificate h3{font-size:31px;letter-spacing:.06em}
+.certificate p{color:#83586c;line-height:1.7}
+.footer{color:#f1d9e3;text-align:center;font-family:"Cormorant Garamond";font-size:17px;margin:20px 0 0;opacity:.8}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:20;background:#fff6ed;color:#673b52;padding:12px 18px;border-radius:99px;box-shadow:0 10px 30px #0005;font-size:13px;transition:.3s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.firework{position:fixed;z-index:10;pointer-events:none;font-size:20px;animation:burst 1.2s ease-out forwards}
+@keyframes burst{0%{transform:scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.5) rotate(80deg);opacity:0}}
+@media(max-width:560px){
+ #app{padding:18px 12px 30px}.topline{margin-bottom:13px}.panel{padding:35px 22px;border-radius:22px}.panel:before{inset:7px}
+ .grid{grid-template-columns:1fr 1fr;gap:9px}.tile{min-height:110px;padding:15px 8px}.duas{grid-template-columns:1fr}
+ .bear{transform:scale(.88);transform-origin:bottom center;margin:0 -6px}.couple.hug .bear.left{transform:translateX(20px) scale(.88) rotate(5deg)}
+ .couple.hug .bear.right{transform:translateX(-20px) scale(.88) rotate(-5deg)}
+ .note{font-size:20px;padding:20px}.lead{font-size:14px}.topline{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div id="sky"></div><div id="stars"></div><div class="floaties" id="floaties"></div>
+<div id="app">
+ <div class="shell">
+  <div class="topline"><span class="brand">A LITTLE UNIVERSE ♡</span><span id="counter">A PRIVATE WORLD</span><div class="progress"><span id="bar"></span></div></div>
+
+  <section class="scene active" data-name="Secret Entrance">
+   <div class="panel">
+    <div class="moon"></div><p class="eyebrow">A LITTLE SECRET • JUST FOR YOU</p>
+    <h1>A Little<br><span class="script">Universe</span></h1>
+    <div class="rule"></div>
+    <p class="lead">Sirf Ap kay liye aik choti si secret duniya...<br>Jahan har kona sirf mohabbat say sajaya gaya hay. ♡</p>
+    <input class="field" id="pass" type="password" placeholder="Enter password" autocomplete="off">
+    <div class="msg" id="passmsg"></div>
+    <div class="actions"><button class="btn" onclick="unlock()">Open My Universe ♡</button></div>
+    <p class="small">Aik chota sa raaz... password hay <b>love</b> 🙈</p>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Invitation">
+   <div class="panel"><p class="eyebrow">BEFORE WE BEGIN</p><div class="big-heart">♡</div>
+    <h2>Ek baat poochni thi...</h2><p class="lead">Kya Ap apna birthday surprise dekhna chahein gay?</p>
+    <div class="actions"><button class="btn" onclick="go(2)">YES ❤️</button><button class="btn ghost" id="noBtn" onclick="runNo()">NO 🙈</button></div>
+    <p class="msg" id="nomsg"></p>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Birthday Countdown">
+   <div class="panel"><p class="eyebrow">THE DAY WE CELEBRATE YOU</p><div class="ornament">✧ ✦ ✧</div>
+    <h2>26 December 2026</h2><p class="script">Aap ka khaas din ♡</p>
+    <div class="grid" style="max-width:530px">
+     <div class="tile"><span class="symbol" id="days">00</span><strong>Days</strong></div>
+     <div class="tile"><span class="symbol" id="hours">00</span><strong>Hours</strong></div>
+     <div class="tile"><span class="symbol" id="mins">00</span><strong>Minutes</strong></div>
+    </div>
+    <p class="lead" id="countText">Har guzarta lamha Ap kay din ko aur qareeb la raha hay. ✨</p>
+    <div class="actions"><button class="btn" onclick="go(3)">Continue ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Date Reveal">
+   <div class="panel"><p class="eyebrow">SAVE THIS BEAUTIFUL DAY</p><div class="moon"></div>
+    <p class="eyebrow">THE DATE IS</p><h1>26 <span class="script">December</span></h1><h3>2026</h3>
+    <div class="rule"></div><p class="lead">Aaj ka din bohat khaas hay, kyunkay aaj meri duniya kay sab say pyaray insaan ka din hay.</p>
+    <div class="actions"><button class="btn" onclick="go(4)">Next Surprise ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Birthday Cake">
+   <div class="panel"><p class="eyebrow">MAKE A WISH</p><h2>Aap kay naam ka cake 🎂</h2>
+    <p class="lead">Teen candles ko aik aik kar kay tap karein aur apni dil ki wish maangein.</p>
+    <div class="cake" id="cake"><div class="cakebase"></div><div class="icing"></div>
+     <div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div><div class="candle"><i class="flame"></i></div>
+    </div>
+    <div class="actions"><button class="btn" onclick="blowCandles()">Blow the candles ✨</button></div>
+    <p class="reveal" id="cakewish"></p><div class="actions"><button class="btn ghost" onclick="go(5)">Continue</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Teddy Hug">
+   <div class="panel"><p class="eyebrow">A LITTLE HUG FOR YOU</p><h2>Two little hearts</h2>
+    <p class="lead">In dono ko milwa dein... shayad inhein bhi aik hug ki zaroorat hay. 🥹</p>
+    <div class="bearstage couple" id="couple">
+     <div class="bear left"><div class="ear l"></div><div class="ear r"></div><div class="head"><i class="eye l"></i><i class="eye r"></i><i class="muzzle"></i><i class="nose"></i><i class="cheek l"></i><i class="cheek r"></i></div><div class="bow">✿</div><div class="body"></div><div class="arm l"></div><div class="arm r"></div></div>
+     <div class="heart-between">♥</div>
+     <div class="bear right white"><div class="ear l"></div><div class="ear r"></div><div class="head"><i class="eye l"></i><i class="eye r"></i><i class="muzzle"></i><i class="nose"></i><i class="cheek l"></i><i class="cheek r"></i></div><div class="bow">♡</div><div class="body"></div><div class="arm l"></div><div class="arm r"></div></div>
+    </div>
+    <div class="actions"><button class="btn" onclick="hug()">Tap for a hug ♡</button></div>
+    <p class="reveal" id="hugtext"></p><div class="actions"><button class="btn ghost" onclick="go(6)">Next</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Three Gifts">
+   <div class="panel"><p class="eyebrow">THREE LITTLE SURPRISES</p><h2>Ap kay liye gifts</h2><p class="lead">Har gift mein aik alag si khushi chupi hay. Aik aik kar kay kholain.</p>
+    <div class="grid">
+     <button class="tile" onclick="gift(0)"><span class="symbol">🎁</span><strong>Gift One</strong><p>A little celebration</p></button>
+     <button class="tile" onclick="gift(1)"><span class="symbol">✨</span><strong>Gift Two</strong><p>A sky full of wishes</p></button>
+     <button class="tile" onclick="gift(2)"><span class="symbol">🌹</span><strong>Gift Three</strong><p>A rose for you</p></button>
+    </div><p class="reveal" id="gifttext">Aik gift kholain... surprise aap ka muntazir hay. ♡</p>
+    <div class="actions"><button class="btn" onclick="go(7)">Keep going ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Funny Couple">
+   <div class="panel"><p class="eyebrow">A LITTLE TRUTH</p><div class="ornament">♡ ✦ ♡</div><h2>Ap ki aik aadat...</h2>
+    <p class="note">Aik baat bataon? 🙈 Ap na bilkul aik chotay bachay ki tarah hain... kabhi bohat sweet, kabhi bohat tang karnay walay! 😂 Lekin sach bataon, ap ki har aik ada mujhay pyari lagti hay. Ap say naraz hona bhi mushkil aur ap kay baghair rehna bhi! Bas aik request hay... birthday par cake ka sab say bara piece mera hoga, is baar koi bahana nahi chalega! 😭😂❤️</p>
+    <div class="actions"><button class="btn" onclick="go(8)">Hahaha, next! ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Love Letter">
+   <div class="panel"><p class="eyebrow">SEALED WITH LOVE</p><h2>Aik khat sirf Ap kay naam</h2>
+    <p class="lead">Is lifafay mein kuch woh baatein hain jo dil mein rehti hain.</p>
+    <div class="envelope" onclick="openLetter()" aria-label="Open letter"></div>
+    <p class="small">Lifafay ko tap karein ♡</p>
+    <div class="letter" id="letter">Meri jaan,
+
+Kuch baatein aisi hoti hain jo lafzon mein bayan karna mushkil hota hay. Ap meri zindagi ka woh khoobsurat ehsaas hain jisay main hamesha apnay dil kay qareeb rakhna chahti hoon. Ap ka hona hi mere liye aik bohat bari khushi hay. Ap hamesha meri duaon mein rahain gay. ❤️
+
+Hamesha ap ki,
+Aik dil jo Ap kay liye dua karta hay ♡</div>
+    <div class="actions"><button class="btn" onclick="go(9)">Next page ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Our Little Universe">
+   <div class="panel"><p class="eyebrow">SOMEWHERE BETWEEN THE STARS</p><div class="moon"></div><h2>Our Little Universe</h2>
+    <p class="lead">Agar meri apni aik duniya hoti, to us duniya kay aasman par sirf ap ka naam likha hota. Kyun kay meri sab say khoobsurat duniya woh hay jahan ap hain. 🌙❤️</p>
+    <div class="ornament">✦ · ˚ ✧ · ✦</div><div class="actions"><button class="btn" onclick="go(10)">Explore more ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Poetry">
+   <div class="panel"><p class="eyebrow">A FEW LINES FROM MY HEART</p><h2>Sirf Ap kay liye</h2>
+    <div class="note" style="text-align:center;font-style:italic">Ap ka saath ho to har safar haseen lagta hay,<br>Ap ka zikr ho to har lamha haseen lagta hay.<br>Meri har dua mein ap ka naam rehta hay,<br>Mera dil ap kay liye hi khaas rehta hay.<br>Bas itni si khwahish hay meri,<br>Har aane wala kal ap kay saath guzray. ❤️</div>
+    <div class="actions"><button class="btn" onclick="go(11)">Next ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Ten Reasons">
+   <div class="panel"><p class="eyebrow">TEN LITTLE REASONS</p><h2>Why I love you</h2><div class="jar">🏺</div>
+    <p class="lead">Har note mein aik wajah chupi hay. Tap karein aur parhein.</p>
+    <div class="actions"><button class="btn" onclick="nextReason()">Open a love note ♡</button></div>
+    <div class="reason" id="reason">Aap ka hona hi meri pehli wajah hay. ❤️</div>
+    <p class="small" id="reasoncount">1 / 10</p><div class="actions"><button class="btn ghost" onclick="go(12)">Next surprise</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Make a Wish">
+   <div class="panel"><p class="eyebrow">A WISH FOR YOUR NEW YEAR</p><h2>Make a wish</h2><div class="big-heart">♡</div>
+    <p class="lead">Aankhein band karein, dil mein aik achi si wish maangein aur bottle ko tap karein.</p>
+    <div class="actions"><button class="btn gold" onclick="wish()">Open the wishing star ✨</button></div>
+    <p class="reveal" id="wishtext"></p><div class="actions"><button class="btn ghost" onclick="go(13)">Continue ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Love Coupons">
+   <div class="panel"><p class="eyebrow">A FEW PROMISES</p><h2>Love coupons</h2><p class="lead">In coupons ko jab chahein redeem kar sakte hain. Har coupon aik pyara sa wada hay.</p>
+    <div style="margin:24px auto">
+     <button class="coupon" onclick="useCoupon(this)">A special hug ♡</button>
+     <button class="coupon" onclick="useCoupon(this)">A surprise date ✧</button>
+     <button class="coupon" onclick="useCoupon(this)">Ap ka favourite meal</button>
+     <button class="coupon" onclick="useCoupon(this)">Unlimited attention</button>
+     <button class="coupon" onclick="useCoupon(this)">One extra surprise</button>
+    </div><p class="small">Coupon par tap karein to use mark ho jaye ga.</p>
+    <div class="actions"><button class="btn" onclick="go(14)">Next ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Five Duas">
+   <div class="panel"><p class="eyebrow">MY PRAYERS FOR YOU</p><h2>Five special duas</h2>
+    <div class="duas">
+     <div class="dua"><b>DUA 01</b>Allah ap ko lambi zindagi ata farmaye, sehat wali zindagi ata farmaye aur hamesha khush rakhay. Ameen Sum Ameen. ❤️</div>
+     <div class="dua"><b>DUA 02</b>Allah ap ko duniya aur aakhirat dono mein kamyabi ata farmaye. Ap kay naseeb achay kare aur har qadam par asaniyan ata farmaye. Ameen.</div>
+     <div class="dua"><b>DUA 03</b>Allah ap ki har jaiz dua qabool farmaye aur ap ko duniya aur aakhirat ki tamam bhalaiyan ata farmaye. Ameen Sum Ameen.</div>
+     <div class="dua"><b>DUA 04</b>Allah hum dono ka saath hamesha banaye rakhay, humein aik doosray kay liye halal aur mehram rishtay mein joray rakhay aur hamaray rishtay mein barkat ata farmaye. Ameen.</div>
+     <div class="dua"><b>DUA 05</b>Allah ap ko har maidan mein kamyab kare, ap ki mehnat ka khoobsurat sila ata farmaye. Ameen Sum Ameen.</div>
+    </div><div class="actions"><button class="btn" onclick="go(15)">Ameen. Next ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Hamara Rishta">
+   <div class="panel"><p class="eyebrow">A PROMISE FROM MY HEART</p><h2>Hamara rishta</h2>
+    <p class="note">Ap meri zindagi mein bohat important hain. Ap nay mujhay woh khushiyan di hain jin ka shayad main nay kabhi socha bhi nahi tha. Ap kay saath choti choti baatein bhi khaas lagti hain. Ap ka meri fikar karna, mujhay samajhna, meri baatein sunna aur har haal mein mera saath dena mere liye bohat maayne rakhta hay. Main chahti hoon kay hum hamesha aik doosray ki khushi, sukoon aur taqat banein. Narazgiyan bhi hon to mohabbat kabhi kam na ho. Shukriya meri zindagi mein aanay kay liye. Ap mere liye bohat qeemti hain. ❤️</p>
+    <div class="actions"><button class="btn" onclick="go(16)">One more thing ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Never Stay Upset">
+   <div class="panel"><p class="eyebrow">A SMALL REQUEST</p><div class="big-heart">♡</div><h2>Naraz na hua karein na...</h2>
+    <p class="lead">Agar hum hi aik doosray se naraz hotay rahain gay to duniya kaise jeetein gay? Hum nay to saath zindagi guzarni hay. Choti choti baaton ko chhor kar aik doosray ka haath pakar kar chalna hay.</p>
+    <div class="note">Agar kabhi main naraz ho jaun to pyaar say mana li jiye ga... aur agar Ap naraz hon to main bhi Ap ko mananay ki poori koshish karungi. Hum dono aik team hain. Duniya jeetni hay, aapas mein nahi haarna. ❤️</div>
+    <div class="actions"><button class="btn" onclick="go(17)">Promise? ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Heart and Arrow">
+   <div class="panel"><p class="eyebrow">ONE LAST LITTLE GAME</p><h2>Aik nishana Ap kay naam</h2>
+    <div style="position:relative;margin:25px auto;height:150px"><div class="big-heart" id="targetheart">♥</div><div id="arrow" style="font-size:38px;position:absolute;left:8%;top:65px;transform:rotate(25deg);transition:1s">➶</div></div>
+    <p class="lead">Teer ko tap karein... dekhte hain dil tak pohanchta hay ya nahi. ❤️</p>
+    <div class="actions"><button class="btn" onclick="shoot()">Shoot the arrow ♡</button></div>
+    <p class="reveal" id="arrowmsg"></p><div class="actions"><button class="btn ghost" onclick="go(18)">Final surprise</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Grand Finale">
+   <div class="panel"><p class="eyebrow">THE MOST IMPORTANT PERSON IN MY UNIVERSE</p><div class="big-heart">♥</div>
+    <p class="script">With all my love...</p><h1 style="font-size:clamp(39px,8vw,70px)">HAPPY<br>BIRTHDAY</h1><h2 style="font-size:35px;margin:8px 0">MY HUSBAND!</h2>
+    <div class="rule"></div>
+    <p class="note">Mera Bachaaaa! ❤️ Meri jaan ka totaaa! 🥹 Ap jab say meri life mein aaye hain, meri zindagi badal gayi hay. Ap nay mujhay jeena sikhaya, khush rehna sikhaya aur mohabbat ka khoobsurat matlab samjhaya. Thankuuu soooo much meri life mein anay kay liye. Allah hamesha ap ko apni hifazat mein rakhay. I love you so much! ❤️</p>
+    <p class="script" style="margin-top:22px">Forever & Always ♡</p>
+    <div class="actions"><button class="btn gold" onclick="celebrate()">One More Celebration! 🎉</button><button class="btn ghost" onclick="go(19)">Your certificate ♡</button></div>
+   </div>
+  </section>
+
+  <section class="scene" data-name="Love Certificate">
+   <div class="panel"><p class="eyebrow">A LITTLE SOMETHING TO KEEP</p><div class="certificate">
+    <p class="eyebrow">OFFICIALLY DECLARED</p><h3>THE MOST LOVED PERSON<br>IN MY UNIVERSE</h3><div class="ornament">✧ ♡ ✧</div>
+    <p>Made with endless love, just for Ap. ❤️</p><p class="script">Forever & Always</p><p class="small">Awarded on 26 December 2026</p>
+   </div>
+   <p class="lead">Yeh certificate sirf aik page nahi... meri taraf say aik choti si yaad hay.</p>
+   <div class="actions"><button class="btn" onclick="replay()">Phir Say Hamari Duniya Mein Chalein? ❤️</button></div>
+   </div>
+  </section>
+  <p class="footer">Made with love, for one special soul ♡</p>
+ </div>
+</div>
+<div id="toast"></div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let current=0,reasonIndex=0,candlesDone=false,letterOpened=false;
+function go(n){if(n<0||n>=scenes.length)return;scenes[current].classList.remove('active');current=n;scenes[current].classList.add('active');document.getElementById('counter').textContent=`CHAPTER ${n+1} / ${scenes.length}`;document.getElementById('bar').style.width=((n+1)/scenes.length*100)+'%';window.scrollTo({top:0,behavior:'smooth'});burst(5)}
+function unlock(){let v=document.getElementById('pass').value.trim().toLowerCase();if(v==='love'){document.getElementById('passmsg').textContent='Secret unlocked... welcome to your universe. ♡';setTimeout(()=>go(1),500)}else{document.getElementById('passmsg').textContent='Oops! Secret code sahi nahi hay. Dobara try karein. 🙈';document.getElementById('pass').value=''}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function runNo(){let b=document.getElementById('noBtn');document.getElementById('nomsg').textContent='Hahaha! NO ka option hi nahi hay! YES press karein! 😂❤️';b.style.transform=`translate(${Math.random()*100-50}px,${Math.random()*50-25}px)`}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2300)}
+function floatHeart(){let f=document.createElement('span');f.className='floaty';f.textContent=['♡','♥','✦','❀'][Math.floor(Math.random()*4)];f.style.left=Math.random()*100+'%';f.style.fontSize=(13+Math.random()*19)+'px';f.style.animationDuration=(6+Math.random()*6)+'s';document.getElementById('floaties').appendChild(f);setTimeout(()=>f.remove(),12500)}
+setInterval(floatHeart,750);
+function hug(){let c=document.getElementById('couple');c.classList.add('hug');document.getElementById('hugtext').textContent='Awww! In dono ka pyara sa hug! Bilkul hamari tarah. 🥹❤️';for(let i=0;i<12;i++)setTimeout(floatHeart,i*90);setTimeout(()=>c.classList.remove('hug'),2600)}
+function gift(i){let texts=['Gift One: Ap ki zindagi hamesha khushiyon, hasi aur kamyabi kay confetti say bhari rahay! 🎉','Gift Two: Ap kay liye aasman bhar sitaray aur har sitaray mein aik dua. ✨','Gift Three: Aik gulab, un tamam khoobsurat lamhon kay naam jo abhi hamaray aagay hain. 🌹'];document.getElementById('gifttext').textContent=texts[i];burst(18)}
+function blowCandles(){if(candlesDone){toast('Wish already sent to the universe ♡');return}document.querySelectorAll('.candle').forEach(c=>c.classList.add('out'));candlesDone=true;document.getElementById('cakewish').textContent='Ap ki har achi wish poori ho. Allah ap ko hamesha khush rakhay. Ameen. ❤️';burst(22)}
+function openLetter(){if(letterOpened)return;letterOpened=true;document.getElementById('letter').classList.add('open');toast('A letter from my heart ♡')}
+const reasons=['Ap ki muskurahat.','Ap ka mera khayal rakhna.','Ap ka mujhay samajhna.','Ap ka meri baatein sunna.','Ap ka meri fikar karna.','Ap ka mujhay hansana.','Ap ka har mushkil mein saath dena.','Ap ka meri zindagi mein hona.','Ap ki choti choti shararatein.','Bas ap ka AP hona. ❤️'];
+function nextReason(){reasonIndex=(reasonIndex+1)%reasons.length;document.getElementById('reason').textContent=reasons[reasonIndex];document.getElementById('reasoncount').textContent=(reasonIndex+1)+' / 10';}
+const wishes=['Allah ap kay har din mein sukoon, barkat aur khushi likhay. Ameen.','Ap kay tamam jaiz khwab khoobsurati say poorein hon. ❤️','Har mushkil kay baad Ap kay liye asani ho. Ameen.','Allah ap ko apni hifazat mein rakhay, har qadam par. 🌙','Ap ki muskurahat kabhi kam na ho.'];
+function wish(){document.getElementById('wishtext').textContent=wishes[Math.floor(Math.random()*wishes.length)];burst(12)}
+function useCoupon(el){if(el.classList.contains('used'))return;el.classList.add('used');toast('Coupon saved in our little universe ♡')}
+function shoot(){document.getElementById('arrow').style.left='66%';document.getElementById('arrow').style.top='35px';document.getElementById('arrow').style.transform='rotate(0deg) scale(1.15)';document.getElementById('targetheart').style.transform='scale(1.35)';document.getElementById('arrowmsg').textContent='Teer seedha dil tak pohanch gaya! ❤️';burst(28)}
+function burst(n){for(let i=0;i<n;i++){let e=document.createElement('span');e.className='firework';e.textContent=['✦','♡','♥','✧','❀'][Math.floor(Math.random()*5)];e.style.left=(20+Math.random()*60)+'vw';e.style.top=(18+Math.random()*60)+'vh';e.style.setProperty('--x',(Math.random()*180-90)+'px');e.style.setProperty('--y',(Math.random()*-180-30)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),1300)}}
+function celebrate(){burst(65);for(let i=0;i<25;i++)setTimeout(floatHeart,i*80);toast('Happy Birthday, my favourite person! 🎉')}
+function replay(){reasonIndex=0;candlesDone=false;letterOpened=false;document.querySelectorAll('.candle').forEach(c=>c.classList.remove('out'));document.getElementById('cakewish').textContent='';document.getElementById('letter').classList.remove('open');document.getElementById('couple').classList.remove('hug');document.getElementById('arrow').style.left='8%';document.getElementById('arrowmsg').textContent='';document.querySelectorAll('.coupon').forEach(c=>c.classList.remove('used'));document.getElementById('pass').value='';go(1)}
+function updateCountdown(){let target=new Date(2026,11,26,0,0,0).getTime(),now=Date.now(),diff=target-now;if(diff<=0){document.getElementById('days').textContent='🎉';document.getElementById('hours').textContent='❤️';document.getElementById('mins').textContent='✨';document.getElementById('countText').textContent='Aaj ka din aa gaya! Happy Birthday meri jaan! ❤️';return}let d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('mins').textContent=String(m).padStart(2,'0')}
+setInterval(updateCountdown,1000);updateCountdown();
+for(let i=0;i<85;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*4+'s';s.style.opacity=Math.random();document.getElementById('stars').appendChild(s)}
+</script>
+</body>
+</html>
